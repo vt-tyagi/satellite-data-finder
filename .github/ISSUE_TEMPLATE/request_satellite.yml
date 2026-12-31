@@ -1,0 +1,21 @@
+name: Ask for a satellite or data
+description: A satellite, a sensor or a kind of data that is missing
+title: "[Request] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: satellite
+    attributes:
+      label: Which satellite or data?
+      placeholder: "Oceansat-3 scatterometer"
+    validations:
+      required: true
+  - type: input
+    id: catalogue
+    attributes:
+      label: Where are the files?
+      description: A link to the catalogue or the product page, if you know it.
+  - type: textarea
+    id: use
+    attributes:
+      label: What do you need it for?
