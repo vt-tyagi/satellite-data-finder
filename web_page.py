@@ -306,7 +306,7 @@ def show_result():
 
 
 def find_data():
-    banner("Which satellites saw your place?", f"Choose a place and dates. Get the real files of {len(satellites)} satellites, from 1997 to today.")
+    banner("Which satellites saw your place?", f"Choose a place and dates, get the list of the files.")
     left, right = st.columns([2, 1], gap="medium")
     with left:
         st.subheader("1. Where?", anchor=False)
