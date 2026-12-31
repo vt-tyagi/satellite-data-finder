@@ -20,7 +20,7 @@ The page also has a quick guide, help, issues and feedback.
 
 ## Satellites (47)
 
-Use a name or a whole group with `--satellites`. `--list` shows all names with their first and last day.
+The page **Satellites** on the website shows the first and last day of each one.
 
 | Group | Satellites | Catalogue |
 |---|---|---|
@@ -36,13 +36,13 @@ Not included, and why:
 - **RISAT-1, RISAT-1A (EOS-04):** the ISRO Bhoonidhi catalogue needs a login even to search.
 - **Oceansat-3:** MOSDAC lists the files with times, but not where the satellite was.
 
-## Result (folder `results`)
+## The csv files
 
 `..._passes.csv`, one row per file, times in UTC:
 
 | Column | Meaning |
 |---|---|
-| satellite | short name, see `--list` |
+| satellite | short name, for example `gpm_dpr` for the GPM DPR rain radar |
 | time_utc | time when the middle of the swath is closest to the site; for imagers and SAR the middle of the file |
 | covers_site | yes if the site is inside the swath; for an area: yes (all of it), partly or no |
 | covered_percent | only for an area: how much of it the file covers (empty for cloud radars and lidars, they see only a line) |
@@ -78,3 +78,19 @@ If a catalogue does not answer, the satellite is reported as **NOT CHECKED**, ne
 - "Covers the site" does not promise good values: rain, land or quality flags can still leave gaps inside the file.
 - During a GPM manoeuvre (rare) the position can be wrong by some tens of km near that part of the orbit.
 - `profileTime` in the EarthCARE CPR files counts leap seconds: seconds since 2000-01-01 minus 5 gives UTC.
+
+## Acknowledgement
+
+Developed and maintained by Vaibhav Tyagi. Made for education and to make it easier to find satellite data for research.
+The data belong to the agencies that make and share them. Thanks to NASA, JAXA, ESA, Copernicus, ISRO (MOSDAC), NOAA, JMA and EUMETSAT for their open catalogues,
+to Anuj Tiwari for the India shapefile, and to Esri for the background map. This is not an official service of these agencies.
+If you use the data in your work, please cite the agency that provides them.
+
+## Disclaimer
+
+- **No guarantee:** the website is free and comes as it is. Times, positions and coverage are calculated and can be wrong, and files can be missing. Please check the original file before you use it.
+- **Not for safety decisions:** do not use it for weather warnings, navigation, emergencies or other decisions where an error could cause harm.
+- **Data rules:** each agency has its own rules for using and citing its data. Please follow them.
+- **Map boundaries:** the outlines on the map are only for choosing an area. They are not a legal or official statement about any border.
+- **Other websites:** the download links lead to websites that we do not control.
+- **Privacy:** this website asks for no name or account and does not save your searches. The place and dates are sent to the data catalogues to find the files. The hosting company may keep its own visitor records.

@@ -20,6 +20,7 @@ import satellite_data_finder as finder
 from satellite_list import catalogues, satellites
 
 # ---------------- settings ----------------
+made_by = "Vaibhav Tyagi"                                         # shown at the bottom of every page
 github_repository = "vt-tyagi/satellite-data-finder"              # for example "my-name/satellite-data-finder": the Issues and Feedback pages link to it
 max_days = 366                      # longest period for one search
 max_days_geostationary = 31         # these need one question per day and satellite
@@ -306,7 +307,7 @@ def show_result():
 
 
 def find_data():
-    banner("Which satellites saw your place?", f"Choose a place and dates, get the list of the files.")
+    banner("Which satellites saw your place?", "Choose a place and dates, get the list of the files.")
     left, right = st.columns([2, 1], gap="medium")
     with left:
         st.subheader("1. Where?", anchor=False)
@@ -387,6 +388,17 @@ def show_help():
         "How large can my area be?": f"It may reach {finder.max_area_reach_km} km from its centre. Sentinel-2 is searched only up to {finder.max_tile_area_reach_km} km, because it has very many small tiles.",
         "Which satellites are missing?": "RISAT and EOS-04 (their catalogue needs a login), Oceansat-3 (no positions in the catalogue), ERS, JERS and RADARSAT-1. Ask for others on the **Issues** page.",
         "Which boundary of India is used?": "The outline follows Survey of India records, from [this shapefile](https://github.com/AnujTiwari/India-State-and-Country-Shapefile-Updated-Jan-2020) by Anuj Tiwari.",
+        "Who made this, and who provides the data?": f"This website is developed and maintained by **{made_by}**. Made for education and to make it easier to find satellite data for research.\n\nThe data belong to the agencies that make and share them. Thanks to NASA, JAXA, ESA, the European Union's Copernicus programme, "
+            "ISRO (MOSDAC), NOAA, JMA and EUMETSAT for their open catalogues, to Anuj Tiwari for the India shapefile, and to Esri for the background map. "
+            "This website is not an official service of these agencies. If you use the data in your work, please cite the agency that provides them.",
+        "Disclaimer": "\n".join([
+            "- **No guarantee:** the website is free and comes as it is. Times, positions and coverage are calculated and can be wrong, and files can be missing. Please check the original file before you use it.",
+            "- **Not for safety decisions:** do not use it for weather warnings, navigation, emergencies or other decisions where an error could cause harm.",
+            "- **Data rules:** each agency has its own rules for using and citing its data. Please follow them.",
+            "- **Map boundaries:** the outlines on the map are only for choosing an area. They are not a legal or official statement about any border.",
+            "- **Other websites:** the download links lead to websites that we do not control.",
+            "- **Privacy:** this website asks for no name or account and does not save your searches. The place and dates are sent to the data catalogues to find the files. The hosting company may keep its own visitor records.",
+        ]),
     }
     for question, answer in questions.items():
         with st.expander(question):
@@ -425,3 +437,6 @@ st.navigation([page_find,
                st.Page(show_help, title="Help", icon=":material/help:", url_path="help"),
                st.Page(show_issues, title="Issues", icon=":material/bug_report:", url_path="issues"),
                st.Page(show_feedback, title="Feedback", icon=":material/forum:", url_path="feedback")], position="top").run()
+
+st.divider()
+st.caption(f"Developed and maintained by **{made_by}**. Made for education and to make it easier to find satellite data for research.  \nMany thanks to the data providers: NASA, JAXA, ESA, Copernicus, ISRO, NOAA, JMA and EUMETSAT. This is not an official service of these agencies.  \nNo guarantee that the results are complete or correct. Not for safety decisions. See **Disclaimer** on the Help page.", text_alignment="center")
