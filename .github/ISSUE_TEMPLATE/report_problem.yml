@@ -1,0 +1,27 @@
+name: Report a problem
+description: A wrong time, a broken link, an error message
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Copy the error message or the file name if there is one.
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      placeholder: "28.6, 77.2 or box 70 to 80 E, 5 to 15 N"
+  - type: input
+    id: dates
+    attributes:
+      label: Dates
+      placeholder: "2026-07-01 to 2026-07-07"
+  - type: input
+    id: satellite
+    attributes:
+      label: Satellite
+      placeholder: "GPM DPR"
