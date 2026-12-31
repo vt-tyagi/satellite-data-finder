@@ -1,0 +1,12 @@
+# lets render.com run the web page: https://render.com/deploy?repo=https://github.com/vt-tyagi/satellite-data-finder
+services:
+  - type: web
+    name: satellite-data-finder
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run web_page.py --server.port $PORT --server.address 0.0.0.0
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
