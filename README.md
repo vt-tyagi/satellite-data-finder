@@ -91,6 +91,6 @@ If you use the data in your work, please cite the agency that provides them.
 - **No guarantee:** the website is free and comes as it is. Times, positions and coverage are calculated and can be wrong, and files can be missing. Please check the original file before you use it.
 - **Not for safety decisions:** do not use it for weather warnings, navigation, emergencies or other decisions where an error could cause harm.
 - **Data rules:** each agency has its own rules for using and citing its data. Please follow them.
-- **Map boundaries:** the outlines on the map are only for choosing an area. They are not a legal or official statement about any border.
+- **Map boundaries:** the outlines on the map are only for choosing an area.
 - **Other websites:** the download links lead to websites that we do not control.
 - **Privacy:** this website asks for no name or account and does not save your searches. The place and dates are sent to the data catalogues to find the files. The hosting company may keep its own visitor records.
