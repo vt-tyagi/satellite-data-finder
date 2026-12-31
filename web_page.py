@@ -20,7 +20,7 @@ import satellite_data_finder as finder
 from satellite_list import catalogues, satellites
 
 # ---------------- settings ----------------
-made_by = "Vaibhav Tyagi"                                         # shown at the bottom of every page
+made_by = "[Vaibhav Tyagi](https://vt-tyagi.github.io/)"          # name and link at the bottom of every page
 github_repository = "vt-tyagi/satellite-data-finder"              # for example "my-name/satellite-data-finder": the Issues and Feedback pages link to it
 max_days = 366                      # longest period for one search
 max_days_geostationary = 31         # these need one question per day and satellite
@@ -395,7 +395,7 @@ def show_help():
             "- **No guarantee:** the website is free and comes as it is. Times, positions and coverage are calculated and can be wrong, and files can be missing. Please check the original file before you use it.",
             "- **Not for safety decisions:** do not use it for weather warnings, navigation, emergencies or other decisions where an error could cause harm.",
             "- **Data rules:** each agency has its own rules for using and citing its data. Please follow them.",
-            "- **Map boundaries:** the outlines on the map are only for choosing an area.",
+            "- **Map boundaries:** the outlines on the map are only for choosing an area. They are not a legal or official statement about any border.",
             "- **Other websites:** the download links lead to websites that we do not control.",
             "- **Privacy:** this website asks for no name or account and does not save your searches. The place and dates are sent to the data catalogues to find the files. The hosting company may keep its own visitor records.",
         ]),

@@ -81,7 +81,7 @@ If a catalogue does not answer, the satellite is reported as **NOT CHECKED**, ne
 
 ## Acknowledgement
 
-Developed and maintained by Vaibhav Tyagi. Made for education and to make it easier to find satellite data for research.
+Developed and maintained by [Vaibhav Tyagi](https://vt-tyagi.github.io/). Made for education and to make it easier to find satellite data for research.
 The data belong to the agencies that make and share them. Thanks to NASA, JAXA, ESA, Copernicus, ISRO (MOSDAC), NOAA, JMA and EUMETSAT for their open catalogues,
 to Anuj Tiwari for the India shapefile, and to Esri for the background map. This is not an official service of these agencies.
 If you use the data in your work, please cite the agency that provides them.
