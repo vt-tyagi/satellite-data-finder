@@ -1,5 +1,9 @@
 # Satellite data finder
 
+## [Open the website](https://satellite-data-finder.streamlit.app)
+
+Nothing to install, it runs in the browser. If nobody used it for a while, it needs a moment to wake up.
+
 Which satellite data exist over my place, and when? Give a location and a period, get a list of past passes.
 Every row is a real file found in an open data catalogue. There are no predictions of future passes.
 
@@ -27,7 +31,9 @@ GitHub keeps the code, but GitHub Pages cannot run Python. Streamlit Community C
 1. Create a public repository on GitHub and push this folder to it.
 2. In `web_page.py` set `github_repository = "your-name/your-repository"`. The Issues and Feedback pages then link to it.
 3. On GitHub: Settings, General, Features: tick **Discussions**.
-4. On https://share.streamlit.io sign in with GitHub, press **Create app**, choose the repository and the file `web_page.py`, and Python 3.12.
+4. On https://share.streamlit.io sign in with GitHub, press **Create app**, choose the repository, the **main file `web_page.py`** and Python 3.12.
+
+The page also runs on https://render.com (New, Blueprint, settings in `render.yaml`), but the free plan there is about ten times slower.
 
 `.github/workflows/check.yml` asks every catalogue once a week, and after each push. GitHub sends an email if one stops working.
 If nothing changes in the repository for 60 days, GitHub stops the weekly check: switch it on again under Actions.

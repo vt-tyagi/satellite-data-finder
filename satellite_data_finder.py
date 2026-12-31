@@ -20,6 +20,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from http.cookiejar import DefaultCookiePolicy
 from pathlib import Path
 
 import numpy as np
@@ -56,6 +57,9 @@ metop_orbit_seconds = 29 * 86400 / 412       # MetOp repeats its track after 412
 
 
 free_places = threading.Semaphore(searches_of_all_visitors)
+web = requests.Session()            # keeps the connections open: a new secure connection for every question is slow
+web.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=searches_of_all_visitors))
+web.cookies.set_policy(DefaultCookiePolicy(allowed_domains=[]))      # visitors share the connections, so keep no cookies
 
 
 # ---------------- small geometry helpers ----------------
@@ -495,9 +499,9 @@ def area_passes(t, track, area, near, far, radius):
             covers, percent, at_file_end = "partly" if to_data == 0 else "no", np.nan, i in (0, len(t) - 1)
         else:
             points = np.concatenate([area["border"], area["inside"]])
-            distance = 2 * earth_radius_km * np.arcsin(np.sqrt(np.clip((1 - points @ track[piece].T) / 2, 0, 1)))
-            nearest = piece[distance.argmin(axis=1)]
-            distance = distance.min(axis=1)
+            closeness = points @ track[piece].T          # largest at the nearest scan, much faster than all the distances
+            nearest = piece[closeness.argmax(axis=1)]
+            distance = 2 * earth_radius_km * np.arcsin(np.sqrt(np.clip((1 - closeness.max(axis=1)) / 2, 0, 1)))
             # points ahead of the last scan or behind the first one: how far along the track?
             beyond = np.zeros(len(points))
             for file_end, neighbour in ((0, 1), (len(t) - 1, len(t) - 2)):
@@ -550,7 +554,7 @@ def add_passes(rows, key, f, tracks, site_xyz, start, end, radius, area=None):
 def ask(url, params, headers=None):
     for wait in (3, 10, None):
         try:
-            answer = requests.get(url, params=params, headers=headers, timeout=60)
+            answer = web.get(url, params=params, headers=headers, timeout=60)
             answer.raise_for_status()
             return answer
         except requests.RequestException as error:
@@ -714,7 +718,7 @@ def ask_mosdac(product, start, end, first):
     search = {"datasetId": product, "startTime": f"{start:%Y-%m-%d}", "endTime": f"{end - pd.Timedelta(seconds=1):%Y-%m-%d}", "count": 100, "startIndex": first}
     for wait in (5, None):
         try:
-            answer = requests.get(mosdac_url, params=search, timeout=(15, 60))
+            answer = web.get(mosdac_url, params=search, timeout=(15, 60))
             page = answer.json()
             if answer.status_code == 200:
                 return page

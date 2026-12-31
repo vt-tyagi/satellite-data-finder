@@ -238,6 +238,15 @@ def show_result():
     if not len(passes) and not len(scans) and not len(failed):
         st.info("No files were found. The tab **By satellite** shows the reason for some satellites. Try other dates or more kinds of data. New files can take days or weeks to appear.")
 
+    # say it here: otherwise people think that the search missed these satellites
+    outside_keys = summary.key[summary.Remark.str.startswith("outside its period")]
+    later = [f"{satellites[key]['name']} (from {satellites[key]['first']})" for key in outside_keys if pd.Timestamp(satellites[key]["first"]) >= r["end"]]
+    ended = [f"{satellites[key]['name']} (until {satellites[key]['last']})" for key in outside_keys if pd.Timestamp(satellites[key]["first"]) < r["end"]]
+    if later:
+        st.info("**Not started yet on these dates:** " + ", ".join(later), icon=":material/schedule:")
+    if ended:
+        st.caption("Already ended before these dates: " + ", ".join(ended))
+
     timeline, files, by_satellite = st.tabs([":material/timeline: Timeline", ":material/table_rows: List of files", ":material/satellite_alt: By satellite"])
     table = pd.DataFrame()
     if len(passes):
